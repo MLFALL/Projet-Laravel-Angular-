@@ -1,0 +1,16 @@
+<div *ngIf="dashboardData">
+  <h1>{{ dashboardData.message }}</h1>
+  <div class="stats-cards">
+    <div class="card">
+      <h2>{{ dashboardData.commandes_a_preparer }}</h2>
+      <p>Commandes à préparer</p>
+    </div>
+    <div class="card">
+      <h2>{{ dashboardData.livraisons_en_cours }}</h2>
+      <p>Livraisons en cours</p>
+    </div>
+  </div>
+</div>
+<div *ngIf="!dashboardData">
+  <p>Chargement des données...</p>
+</div>

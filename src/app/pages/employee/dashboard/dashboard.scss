@@ -1,0 +1,27 @@
+/* DANS employee-dashboard.component.scss */
+.stats-cards {
+  display: flex;
+  gap: 2rem; // Espace entre les cartes
+  margin-top: 2rem;
+}
+
+.card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  flex-grow: 1; // Pour que les cartes prennent la même largeur
+
+  h2 {
+    font-size: 3rem;
+    color: #007bff; // Bleu
+    margin: 0;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #6c757d; // Gris
+    margin-top: 0.5rem;
+  }
+}

@@ -1,0 +1,99 @@
+// src/app/pages/register/register.component.scss
+
+// Variables pour les couleurs et les espacements
+$primary-color: #3498db;
+$background-color: #f4f7f6;
+$form-background: #ffffff;
+$text-color: #333;
+$border-color: #ddd;
+$error-color: #e74c3c;
+
+// Style pour centrer le conteneur du formulaire
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: $background-color;
+}
+
+// Style du formulaire
+form {
+  background: $form-background;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+
+  h2 {
+    text-align: center;
+    color: $text-color;
+    margin-bottom: 30px;
+  }
+
+  // Style pour chaque groupe de champ (label + input)
+  div {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: $text-color;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box; // Important pour que le padding n'augmente pas la largeur
+
+    &:focus {
+      border-color: $primary-color;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    }
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: $primary-color;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+
+    &:disabled {
+      background-color: lighten($primary-color, 20%);
+      cursor: not-allowed;
+    }
+  }
+
+  p {
+    text-align: center;
+    margin-top: 20px;
+    
+    a {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

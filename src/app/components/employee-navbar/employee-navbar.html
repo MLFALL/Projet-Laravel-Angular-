@@ -1,0 +1,14 @@
+<!-- DANS employee-navbar.component.html -->
+<nav class="employee-navbar"> <!-- On peut réutiliser la même classe de style -->
+  <div class="navbar-brand">
+    <span>Boulangerie - Espace Employé</span>
+  </div>
+  <div class="navbar-links">
+    <li><a routerLink="/employee/dashboard" routerLinkActive="active-link">Tableau de Bord</a></li>
+    <li><a routerLink="/employee/commandes" routerLinkActive="active-link">Gestion Commandes</a></li>
+    <li><a routerLink="/employee/livraisons" routerLinkActive="active-link">Gestion Livraisons</a></li>
+  </div>
+  <div class="navbar-actions">
+    <button (click)="logout()" class="logout-button">Déconnexion</button>
+  </div>
+</nav>

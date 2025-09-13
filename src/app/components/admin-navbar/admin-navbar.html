@@ -1,0 +1,16 @@
+<nav class="admin-navbar">
+  <div class="navbar-brand">
+    Panneau d'Administration
+  </div>
+  <ul class="navbar-links">
+    <li><a routerLink="/admin/users" routerLinkActive="active-link">Gestion Utilisateurs</a></li>
+    <li><a routerLink="/admin/products" routerLinkActive="active-link">Gestion Produits</a></li>
+    <li><a routerLink="/admin/commandes" routerLinkActive="active-link">Gestion Commandes</a></li>
+    <li><a routerLink="/admin/promotions" routerLinkActive="active-link">Gestion Promotions</a></li>
+    <li><a routerLink="/admin/packs" routerLinkActive="active-link">Gestion Packs</a></li>
+
+  </ul>
+  <div class="navbar-actions">
+    <button (click)="logout()" class="logout-button">Déconnexion</button>
+  </div>
+</nav>

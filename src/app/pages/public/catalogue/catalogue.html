@@ -1,0 +1,19 @@
+<!-- DANS catalogue.component.html -->
+<div class="catalogue-container">
+  <h1>Nos Produits & Menus</h1>
+  <div class="product-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <img [src]="product.photo | storageUrl" [alt]="product.nom">
+      <div class="product-info">
+        <h3>{{ product.nom }}</h3>
+        <p class="description">{{ product.description }}</p>
+        <div class="price-section">
+          <span class="price">{{ product.prix | currency:'CFA' }}</span>
+        </div>
+        <button (click)="onAddToCart(product)" class="btn-add-to-cart">
+                Ajouter au panier
+         </button>
+      </div>
+    </div>
+  </div>
+</div>

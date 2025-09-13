@@ -1,0 +1,56 @@
+<!-- promotion-add.component.html -->
+<div class="form-container">
+  <header class="form-header">
+    <button class="back-button" (click)="goBack()">←</button>
+  </header>
+
+<h1>Ajouter une Promotion</h1>
+
+  <form [formGroup]="promotionForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nom">Nom de la promotion</label>
+      <input id="nom" type="text" formControlName="nom">
+    </div>
+
+    <div class="form-group">
+      <label for="reduction_pourcentage">Réduction (en %)</label>
+      <input id="reduction_pourcentage" type="number" formControlName="reduction_pourcentage">
+    </div>
+
+    <div class="form-group">
+      <label for="date_debut">Date de début</label>
+      <input id="date_debut" type="date" formControlName="date_debut">
+    </div>
+
+    <div class="form-group">
+      <label for="date_fin">Date de fin</label>
+      <input id="date_fin" type="date" formControlName="date_fin">
+    </div>
+
+    <hr>
+    <p class="text-center">Appliquer la promotion à :</p>
+
+    <div class="form-group">
+      <label for="produit_id">Un produit spécifique</label>
+      <select id="produit_id" formControlName="produit_id">
+        <option [ngValue]="null">-- Choisir un produit --</option>
+        <option *ngFor="let product of products" [value]="product.id">{{ product.nom }}</option>
+      </select>
+    </div>
+
+    <p class="text-center">- OU -</p>
+
+    <div class="form-group">
+      <label for="categorie_id">Une catégorie entière</label>
+      <select id="categorie_id" formControlName="categorie_id">
+        <option [ngValue]="null">-- Choisir une catégorie --</option>
+        <option *ngFor="let category of categories" [value]="category.id">{{ category.nom }}</option>
+      </select>
+    </div>
+    <hr>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!promotionForm.valid" class="btn-submit">Créer la promotion</button>
+    </div>
+  </form>
+</div>

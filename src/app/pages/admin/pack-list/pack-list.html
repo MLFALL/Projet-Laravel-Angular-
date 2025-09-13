@@ -1,0 +1,42 @@
+<!-- src/app/pages/admin/pack-list/pack-list.component.html -->
+
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>Gestion des Packs et Menus</h1>
+    <!-- Le lien pointe vers la création de pack -->
+    <a routerLink="/admin/packs/new" class="btn btn-primary">Ajouter un pack</a>
+  </header>
+
+  <div class="admin-content">
+    <table>
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Nom du Pack</th>
+          <th>Catégorie</th>
+          <th>Prix</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- On boucle sur la variable 'packs' -->
+        <tr *ngFor="let pack of packs">
+          <td>
+            <img [src]="pack.photo | storageUrl" alt="{{ pack.nom }}" class="pack-image" *ngIf="pack.photo">
+          </td>
+          <td>{{ pack.nom }}</td>
+          <td>{{ pack.categorie?.nom || 'N/A' }}</td>
+          <td>{{ pack.prix | currency:'CFA' }}</td>
+          <td class="actions">
+            <!-- Les liens pointent vers les routes de packs -->
+            <a [routerLink]="['/admin/packs', pack.id, 'edit']" class="btn btn-secondary">Modifier</a>
+            <button (click)="deletePack(pack.id)" class="btn btn-danger">Supprimer</button>
+          </td>
+        </tr>
+        <tr *ngIf="packs.length === 0">
+          <td colspan="5" class="text-center">Aucun pack trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!-- product-list.component.html -->
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>Gestion des Produits</h1>
+    <a routerLink="/admin/products/new" class="btn btn-primary">Ajouter un produit</a>
+  </header>
+
+  <div class="admin-content">
+    <table>
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Catégorie</th>
+          <th>Prix</th>
+          <th>Stock</th>
+          <th>Allergènes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+         <td><img [src]="product.photo | storageUrl" alt="{{ product.nom }}" class="product-image"></td>
+          <td>{{ product.nom }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.categorie?.nom }}</td> <!-- Affiche le nom de la catégorie -->
+
+          <td><!-- Si une promotion s'applique (prix_final est différent du prix de base) -->
+  <div *ngIf="product.prix_final && product.prix_final < product.prix; else noPromo">
+    <span class="original-price">{{ product.prix | currency:'CFA' }}</span>
+    br
+    <strong class="promo-price">{{ product.prix_final | currency:'CFA' }}</strong>
+      <br>
+    <small class="promo-name">{{ product.promotion_appliquee }}</small>
+  </div>
+  
+  <!-- Template si aucune promotion ne s'applique -->
+  <ng-template #noPromo>
+    <span>{{ product.prix | currency:'CFA' }}</span>
+  </ng-template>
+</td>
+
+          <td>{{ product.stock }}</td>
+
+          <td>{{ product.allergenes }}</td>
+          <td class="actions">
+            <a [routerLink]="['/admin/products', product.id, 'edit']" class="btn btn-secondary">Modifier</a>
+            <button (click)="deleteProduct(product.id)" class="btn btn-danger">Supprimer</button>
+          </td>
+        </tr>
+        <tr *ngIf="products.length === 0">
+          <td colspan="6" class="text-center">Aucun produit trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

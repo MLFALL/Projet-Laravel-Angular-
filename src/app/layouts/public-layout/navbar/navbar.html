@@ -1,0 +1,62 @@
+<!-- DANS : navbar.component.html -->
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo à gauche -->
+    <a routerLink="/" class="navbar-logo">Ma Boulangerie</a>
+
+    <!-- Menu de navigation principal au centre -->
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-links">
+          Catalogue
+        </a>
+      </li>
+      <!-- Ajoutez d'autres liens de navigation principaux ici si nécessaire -->
+    </ul>
+
+    <!-- Menu utilisateur à droite -->
+    <ul class="nav-menu user-menu">
+      <!-- Panier (maintenant à gauche dans ce groupe) -->
+      <li class="nav-item">
+        <a routerLink="/cart" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <ng-container *ngIf="(cartItemCount$ | async) as count">
+            <span class="cart-badge" *ngIf="count > 0">
+              {{ count }}
+            </span>
+          </ng-container>
+        </a>
+      </li>
+
+      <!-- Section pour les utilisateurs non connectés -->
+      <ng-container *ngIf="!(isLoggedIn$ | async)">
+        <li class="nav-item">
+          <a routerLink="/login" routerLinkActive="active" class="nav-links">
+            Connexion
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/register" routerLinkActive="active" class="nav-links-mobile">
+            Inscription
+          </a>
+        </li>
+      </ng-container>
+
+      <!-- Section pour les utilisateurs connectés -->
+      <ng-container *ngIf="isLoggedIn$ | async">
+        <li class="nav-item">
+          <a routerLink="/mon-compte" routerLinkActive="active" class="nav-links">
+            Mon Compte
+          </a>
+        </li>
+        <li class="nav-item">
+          <a (click)="logout()" class="nav-links-mobile">
+            Déconnexion
+          </a>
+        </li>
+      </ng-container>
+    </ul>
+
+  </div>
+</nav>

@@ -1,0 +1,83 @@
+// DANS : src/app/layouts/account-layout/account-layout.component.scss
+
+// --- UTILISER DES VARIABLES SCSS AU LIEU DE CSS ---
+$account-bg: #f4f7f6;
+$sidebar-bg: #ffffff;
+$text-color: #333;
+$link-color: #555;
+$active-link-bg: #e5a742; // Variable SCSS pour la couleur "miel"
+$active-link-color: #ffffff;
+$border-color: #e9ecef;
+
+// On supprime le bloc :host qui n'est plus nécessaire pour ces variables
+/*
+:host {
+  --account-bg: #f4f7f6;
+  ...
+}
+*/
+
+.account-container {
+  display: flex;
+  min-height: calc(100vh - 80px);
+  background-color: $account-bg; // Utilise la variable SCSS
+}
+
+.account-sidebar {
+  width: 260px;
+  background-color: $sidebar-bg; // Utilise la variable SCSS
+  border-right: 1px solid $border-color; // Utilise la variable SCSS
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+}
+
+.sidebar-header {
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: $text-color; // Utilise la variable SCSS
+  }
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: $link-color; // Utilise la variable SCSS
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+
+  i {
+    width: 30px;
+    font-size: 1.1rem;
+    margin-right: 0.8rem;
+  }
+
+  &:hover {
+    background-color: #f8f9fa;
+  }
+
+  &.active {
+    background-color: $active-link-bg; // Utilise la variable SCSS
+    color: $active-link-color; // Utilise la variable SCSS
+    // --- LA LIGNE CORRIGÉE ---
+    // darken() peut maintenant fonctionner car elle reçoit une variable SCSS
+    border-right: 4px solid darken($active-link-bg, 10%);
+  }
+}
+
+.account-content {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}

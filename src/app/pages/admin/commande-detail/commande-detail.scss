@@ -1,0 +1,121 @@
+// DANS : src/app/pages/admin/commande-detail/commande-detail.component.scss
+
+// On réutilise les variables de l'interface d'admin pour la cohérence
+:host {
+  --admin-bg-light: #f8f9fa;
+  --admin-border-color: #dee2e6;
+  --admin-text-color: #495057;
+  --admin-header-bg: #ffffff;
+}
+
+.admin-container {
+  padding: 2rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--admin-border-color);
+
+  h1 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+
+  .btn-secondary {
+    text-decoration: none;
+    background-color: #6c757d;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #5a6268;
+    }
+  }
+}
+
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.commande-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.detail-card {
+  background-color: var(--admin-header-bg);
+  border: 1px solid var(--admin-border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  h3 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--admin-border-color);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    color: var(--admin-text-color);
+
+    strong {
+      color: #343a40;
+    }
+  }
+}
+
+.produits-list {
+  background-color: var(--admin-header-bg);
+  border: 1px solid var(--admin-border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  h3 {
+    margin-top: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--admin-border-color);
+    }
+
+    thead {
+      background-color: var(--admin-bg-light);
+      th {
+        font-weight: 600;
+      }
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+// Template de chargement
+:host ::ng-deep .loading-message {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: var(--admin-text-color);
+}

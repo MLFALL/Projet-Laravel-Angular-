@@ -1,0 +1,76 @@
+
+<div class="form-container">
+  <header class="form-header">
+    <button class="back-button" (click)="goBack()">←</button>
+  </header>
+ <h1>Modifier le Pack</h1>
+  <form [formGroup]="packForm" (ngSubmit)="onSubmit()">
+    
+    <!-- Section des informations générales du pack -->
+    <div class="form-group">
+      <label for="nom">Nom du pack</label>
+      <input id="nom" type="text" formControlName="nom">
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="prix">Prix de vente du pack</label>
+      <input id="prix" type="number" formControlName="prix">
+    </div>
+    <div class="form-group">
+      <label for="categorie_id">Catégorie</label>
+      <select id="categorie_id" formControlName="categorie_id">
+        <option [ngValue]="null">-- Choisir une catégorie --</option>
+        <option *ngFor="let category of categories" [value]="category.id">{{ category.nom }}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="photo">Photo</label>
+      <input id="photo" type="file" (change)="onFileSelected($event)">
+      <!-- Logique d'affichage améliorée : nouvel aperçu OU image existante -->
+      <img [src]="imagePreview || (existingPhotoUrl | storageUrl)" *ngIf="imagePreview || existingPhotoUrl" class="image-preview">
+    </div>
+    <div class="form-group">
+      <label for="allergenes">Allergènes (ceux du pack, ex: "Gluten, Lait, Noix")</label>
+      <input id="allergenes" type="text" formControlName="allergenes">
+    </div>
+
+    <hr>
+
+    <!-- Section pour la composition du pack -->
+    <div class="pack-composition">
+      <h3>Composition du Pack</h3>
+      <p>Modifiez les produits inclus dans ce pack.</p>
+      
+      <div formArrayName="produits_contenus">
+        <!-- On boucle sur chaque groupe de formulaire dans le FormArray -->
+        <div *ngFor="let produitGroup of produitsContenus.controls; let i = index" [formGroupName]="i" class="pack-item">
+          
+          <div class="form-group">
+            <label>Produit {{ i + 1 }}</label>
+            <select formControlName="id">
+              <option [ngValue]="null">-- Choisir un produit --</option>
+              <option *ngFor="let p of selectableProducts" [value]="p.id">{{ p.nom }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Quantité</label>
+            <input type="number" formControlName="quantite" min="1">
+          </div>
+
+          <button type="button" (click)="supprimerProduitDuPack(i)" class="btn-danger-small">Retirer</button>
+        </div>
+      </div>
+
+      <!-- Bouton pour ajouter une nouvelle ligne de produit/quantité -->
+      <button type="button" (click)="ajouterProduitAuPack()" class="btn btn-secondary">Ajouter un produit au pack</button>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="packForm.invalid" class="btn-submit">Enregistrer les modifications</button>
+    </div>
+  </form>
+</div>

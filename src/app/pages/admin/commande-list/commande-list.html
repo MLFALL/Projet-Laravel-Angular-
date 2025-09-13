@@ -1,0 +1,40 @@
+<!-- commande-list.component.html -->
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>Gestion des Commandes</h1>
+  </header>
+
+  <div class="admin-content">
+    <table>
+      <thead>
+        <tr>
+          <th>N° Commande</th>
+          <th>Client</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Statut Commande</th>
+          <th>Statut Paiement</th>
+          <th>Mode Paiement</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let commande of commandes">
+          <td>#{{ commande.id }}</td>
+          <td>{{ commande.user.name }}</td>
+          <td>{{ commande.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ commande.total | currency:'CFA' }}</td>
+          <td><span class="badge" [ngClass]="'status-' + commande.statut">{{ commande.statut.replace('_', ' ') }}</span></td>
+          <td><span class="badge" [ngClass]="'payment-' + commande.statut_paiement">{{ commande.statut_paiement.replace('_', ' ') }}</span></td>
+         <td>{{ commande.mode_paiement.replace('_', ' ') }}</td>
+          <td class="actions">
+            <a [routerLink]="['/admin/commandes', commande.id]" class="btn btn-secondary">Détails</a>
+          </td>
+        </tr>
+        <tr *ngIf="commandes.length === 0">
+          <td colspan="7" class="text-center">Aucune commande trouvée.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

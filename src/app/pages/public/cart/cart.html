@@ -1,0 +1,83 @@
+<!-- DANS : src/app/pages/public/cart/cart.component.html -->
+
+<div class="cart-container">
+  <h1>Votre Panier</h1>
+
+  <!-- On utilise le pipe 'async' pour s'abonner à l'observable cartItems$ -->
+  <!-- 'let items' crée une variable locale avec le contenu du panier -->
+  <ng-container *ngIf="cartItems$ | async as items; else emptyCart">
+
+    <!-- Vérifie si le panier n'est pas vide -->
+    <div *ngIf="items.length > 0; else emptyCart" class="cart-content">
+
+      <!-- Section de la liste des produits -->
+      <div class="cart-items-list">
+        <div *ngFor="let item of items" class="cart-item">
+          <img [src]="item.product.photo | storageUrl" [alt]="item.product.nom" class="item-image">
+
+          <div class="item-details">
+            <h3 class="item-name">{{ item.product.nom }}</h3>
+            <p class="item-price">{{ item.product.prix | currency:'CFA' }}</p>
+          </div>
+
+          <div class="item-quantity">
+            <button (click)="decreaseQuantity(item)" class="quantity-btn">-</button>
+            <span class="quantity-value">{{ item.quantity }}</span>
+            <button (click)="increaseQuantity(item)" class="quantity-btn">+</button>
+          </div>
+
+          <div class="item-total">
+            <p>{{ (item.product.prix * item.quantity) | currency:'CFA' }}</p>
+          </div>
+
+          <div class="item-remove">
+            <button (click)="removeItem(item)" class="remove-btn">&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section du résumé de la commande -->
+      <div class="cart-summary">
+        <h2>Résumé</h2>
+        <div class="summary-line">
+          <span>Sous-total</span>
+          <!-- MODIFIÉ : Affiche le total depuis l'observable cartTotal$ -->
+          <span>{{ cartTotal$ | async | currency:'CFA' }}</span>
+        </div>
+
+        <!-- SUPPRIMÉ : La section livraison est maintenant en commentaire -->
+        <!--
+        <div class="summary-line">
+          <span>Livraison</span>
+          <span>À calculer</span>
+        </div>
+        <hr>
+        -->
+
+        <div class="summary-line total">
+          <span>Total</span>
+          <!-- MODIFIÉ : Affiche le total depuis l'observable cartTotal$ -->
+          <strong>{{ cartTotal$ | async | currency:'CFA' }}</strong>
+        </div>
+
+        <!-- MODIFIÉ : Le bouton est maintenant fonctionnel -->
+        <button
+          (click)="onCheckout()"
+          [disabled]="items.length === 0"
+          class="btn-checkout">
+          Passer la commande
+        </button>
+        <a routerLink="/" class="link-continue-shopping">Continuer mes achats</a>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <!-- Template à afficher si le panier est vide -->
+  <ng-template #emptyCart>
+    <div class="empty-cart-message">
+      <p>Votre panier est vide.</p>
+      <a routerLink="/" class="btn-primary">Découvrir nos produits</a>
+    </div>
+  </ng-template>
+</div>

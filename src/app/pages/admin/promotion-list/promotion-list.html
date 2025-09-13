@@ -1,0 +1,48 @@
+<!-- promotion-list.component.html -->
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>Gestion des Promotions</h1>
+    <a routerLink="/admin/promotions/new" class="btn btn-primary">Ajouter une promotion</a>
+  </header>
+
+  <div class="admin-content">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Réduction</th>
+          <th>S'applique à</th>
+          <th>Début</th>
+          <th>Fin</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let promo of promotions">
+          <td>{{ promo.nom }}</td>
+          <td>{{ promo.reduction_pourcentage }}%</td>
+          <td>
+            <span *ngIf="promo.produit">{{ promo.produit.nom }} (Produit)</span>
+            <span *ngIf="promo.categorie">{{ promo.categorie.nom }} (Catégorie)</span>
+          </td>
+          <td>{{ promo.date_debut | date:'dd/MM/yyyy' }}</td>
+          <td>{{ promo.date_fin | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <span [ngClass]="promo.active ? 'text-success' : 'text-danger'">
+              {{ promo.active ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td class="actions">
+            <a [routerLink]="['/admin/promotions', promo.id, 'edit']" class="btn btn-secondary">Modifier</a>
+           <button (click)="deletePromotion(promo.id)" class="btn btn-danger">Supprimer</button>
+
+          </td>
+        </tr>
+        <tr *ngIf="promotions.length === 0">
+          <td colspan="7" class="text-center">Aucune promotion trouvée.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

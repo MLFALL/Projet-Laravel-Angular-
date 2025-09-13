@@ -1,0 +1,34 @@
+<!-- src/app/pages/register/register.component.html -->
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  
+  <!-- Le titre est maintenant à l'intérieur et en haut du formulaire -->
+  <h2>Inscription</h2>
+
+  <div>
+    <label for="name">Nom:</label>
+    <input id="name" type="text" formControlName="name">
+  </div>
+
+  <div>
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email">
+  </div>
+
+  
+
+  <div>
+    <label for="password">Mot de passe:</label>
+    <input id="password" type="password" formControlName="password">
+  </div>
+
+  <div>
+    <label for="password_confirmation">Confirmer le mot de passe:</label>
+    <input id="password_confirmation" type="password" formControlName="password_confirmation">
+  </div>
+
+  <button type="submit" [disabled]="!registerForm.valid">S'inscrire</button>
+
+ <p>Déjà un compte ? <a routerLink="/login">Connectez-vous</a></p>
+
+</form>

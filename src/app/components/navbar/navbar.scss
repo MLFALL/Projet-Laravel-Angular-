@@ -1,0 +1,75 @@
+// src/app/components/navbar/navbar.component.scss
+
+.navbar {
+  background-color: #fff;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; // Aligne les éléments verticalement
+  height: 80px;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 24px;
+}
+
+.navbar-logo {
+  color: #333;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0; // Enlève la marge par défaut des listes
+  padding: 0; // Enlève le padding par défaut
+}
+
+.navbar-item {
+  margin-left: 1rem; // Espace entre les items
+}
+
+// Style commun pour les deux liens
+.navbar-link, .navbar-link-button {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 10px 20px; // Padding uniforme
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+// Style spécifique pour le lien "Connexion"
+.navbar-link {
+  color: #333;
+  background-color: transparent;
+
+  &:hover {
+    color: #c89b3f;
+  }
+}
+
+// Style spécifique pour le bouton "Inscription"
+.navbar-link-button {
+  background-color: #c89b3f;
+  color: white;
+
+  &:hover {
+    background-color: darken(#c89b3f, 10%);
+    color: white;
+  }
+}

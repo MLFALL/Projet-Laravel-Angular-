@@ -1,0 +1,24 @@
+<!-- DANS : src/app/pages/public/checkout/checkout.component.html -->
+<div class="checkout-container">
+  <h1>Valider ma commande</h1>
+  <div class="checkout-content">
+    <div class="order-summary">
+      <h2>Récapitulatif</h2>
+      <div *ngIf="cartItems$ | async as items">
+        <div *ngFor="let item of items" class="summary-item">
+          <span>{{ item.quantity }}x {{ item.product.nom }}</span>
+          <span>{{ (item.product.prix * item.quantity) | currency:'EUR' }}</span>
+        </div>
+      </div>
+      <hr>
+      <div class="summary-total">
+        <strong>Total</strong>
+        <strong>{{ cartTotal$ | async | currency:'EUR' }}</strong>
+      </div>
+    </div>
+    <div class="confirmation-action">
+      <p>Vérifiez votre commande avant de confirmer.</p>
+      <button (click)="onConfirmOrder()">Confirmer ma commande</button>
+    </div>
+  </div>
+</div>

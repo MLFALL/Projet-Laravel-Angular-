@@ -1,0 +1,18 @@
+<!-- src/app/pages/login/login.component.html -->
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <h2>Connexion</h2>
+
+  <div>
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email">
+  </div>
+
+  <div>
+    <label for="password">Mot de passe:</label>
+    <input id="password" type="password" formControlName="password">
+  </div>
+
+  <button type="submit" [disabled]="!loginForm.valid">Se connecter</button>
+
+  <p>Pas encore de compte ? <a routerLink="/register">Inscrivez-vous</a></p>
+</form>

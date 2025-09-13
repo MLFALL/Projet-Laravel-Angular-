@@ -1,0 +1,63 @@
+<!-- product-add.component.html -->
+<div class="form-container">
+  <div class="form-card">
+    <div class="form-header">
+      <button class="back-button" (click)="goBack()">←</button>
+    </div>
+
+    <h1>Ajouter un nouveau produit</h1>
+      <p>Remplissez les détails du produit ci-dessous.</p>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+      <div class="form-group">
+        <label for="nom">Nom du produit</label>
+        <input id="nom" type="text" formControlName="nom" placeholder="Ex: Croissant au beurre">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description" rows="3" placeholder="Décrivez le produit..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group form-column">
+          <label for="prix">Prix (CFA)</label>
+          <input id="prix" type="number" formControlName="prix" placeholder="Ex: 1.20">
+        </div>
+        <div class="form-group form-column">
+          <label for="stock">Stock initial</label>
+          <input id="stock" type="number" formControlName="stock" placeholder="Ex: 50">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="categorie_id">Catégorie</label>
+        <select id="categorie_id" formControlName="categorie_id">
+          <option [ngValue]="null" disabled>Choisissez une catégorie</option>
+          <option *ngFor="let category of categories" [value]="category.id">
+            {{ category.nom }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="allergenes">Allergènes (séparés par une virgule)</label>
+        <input id="allergenes" type="text" formControlName="allergenes" placeholder="Ex: Gluten, lactose, oeufs">
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Photo du produit</label>
+        <input id="photo" type="file" (change)="onFileSelected($event)">
+        <div *ngIf="imagePreview" class="image-preview">
+          <img [src]="imagePreview" alt="Aperçu de l'image">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="!productForm.valid" class="btn-submit">
+          Ajouter le produit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

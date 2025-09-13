@@ -1,0 +1,39 @@
+<!-- DANS : src/app/layouts/account-layout/account-layout.component.html -->
+
+<div class="account-container">
+  <!-- Menu de navigation latéral -->
+  <aside class="account-sidebar">
+    <div class="sidebar-header">
+      <h3>Mon Compte</h3>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <!-- Le [routerLinkActiveOptions]="{exact: true}" est pour la page d'accueil du compte -->
+          <a routerLink="/mon-compte" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Tableau de bord</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon-compte/commandes" routerLinkActive="active">
+            <i class="fas fa-box"></i>
+            <span>Mes Commandes</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/mon-compte/profil" routerLinkActive="active">
+            <i class="fas fa-user-circle"></i>
+            <span>Mon Profil</span>
+          </a>
+        </li>
+        <!-- On pourra ajouter d'autres liens plus tard, comme "Mes Adresses" -->
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Contenu principal de la page active -->
+  <main class="account-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

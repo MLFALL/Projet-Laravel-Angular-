@@ -1,0 +1,50 @@
+<!-- DANS : commande-detail.component.html -->
+<div class="admin-container" *ngIf="commande$ | async as commande; else loading">
+  <header class="admin-header">
+    <h1>Détail de la Commande #{{ commande.id }}</h1>
+    <a routerLink="/admin/commandes" class="btn btn-secondary">Retour à la liste</a>
+  </header>
+
+  <div class="admin-content">
+    <div class="commande-details-grid">
+      <div class="detail-card">
+        <h3>Client</h3>
+        <p><strong>Nom :</strong> {{ commande.user.name }}</p>
+        <p><strong>Email :</strong> {{ commande.user.email }}</p>
+      </div>
+      <div class="detail-card">
+        <h3>Informations Commande</h3>
+        <p><strong>Date :</strong> {{ commande.created_at | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p><strong>Total :</strong> {{ commande.total | currency:'CFA' }}</p>
+        <p><strong>Statut :</strong> {{ commande.statut }}</p>
+        <p><strong>Paiement :</strong> {{ commande.statut_paiement }}</p>
+      </div>
+    </div>
+
+    <div class="produits-list">
+      <h3>Produits Commandés</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Quantité</th>
+            <th>Prix Unitaire</th>
+            <th>Sous-total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let produit of commande.produits">
+            <td>{{ produit.nom }}</td>
+            <td>{{ produit.pivot.quantite }}</td>
+            <td>{{ produit.pivot.prix | currency:'CFA' }}</td>
+            <td>{{ (produit.pivot.quantite * produit.pivot.prix) | currency:'CFA' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Chargement des détails de la commande...</p>
+</ng-template>

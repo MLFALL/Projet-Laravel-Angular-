@@ -1,0 +1,41 @@
+<!-- DANS : orders.component.html -->
+<div class="orders-container">
+  <h2>Mes Commandes</h2>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    Chargement de vos commandes...
+  </div>
+
+  <div *ngIf="!isLoading && orders.length === 0" class="no-orders">
+    <p>Vous n'avez pas encore passé de commande.</p>
+    <a routerLink="/" class="btn-primary">Commencer mes achats</a>
+  </div>
+
+  <div *ngIf="!isLoading && orders.length > 0" class="orders-list">
+    <div *ngFor="let order of orders" class="order-card">
+      <div class="order-header">
+        <div>
+          <strong>Commande #{{ order.id }}</strong>
+          <p>Passée le {{ order.created_at | date:'dd/MM/yyyy' }}</p>
+        </div>
+        <div class="order-total">
+          {{ order.total | currency:'CFA' }}
+        </div>
+      </div>
+      <div class="order-body">
+        <p><strong>Statut :</strong> <span class="badge status-{{ order.statut }}">{{ order.statut.replace('_', ' ') }}</span></p>
+        <div class="product-summary">
+          <div *ngFor="let produit of order.produits" class="product-item">
+            <span>{{ produit.pivot.quantite }} x {{ produit.nom }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="order-footer">
+        <!-- ON MODIFIE CE LIEN -->
+        <a [href]="'http://127.0.0.1:8000/api/account/orders/' + order.id + '/invoice'" target="_blank" class="btn-secondary">
+          Télécharger la facture
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

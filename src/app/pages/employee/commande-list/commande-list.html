@@ -1,0 +1,43 @@
+<!-- DANS employee-commande-list.component.html -->
+<div class="employee-container">
+    <header class="employee-header">
+  <h1>Gestion de Toutes les Commandes</h1>
+  </header>
+  <table>
+    <thead>
+      <tr>
+        <th>ID Commande</th>
+        <th>Client</th>
+        <th>Total</th>
+        <th>Statut Actuel</th>
+        <th>Changer le Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let commande of commandes">
+        <td>#{{ commande.id }}</td>
+        <td>{{ commande.user?.name || 'N/A' }}</td>
+        <td>{{ commande.total | currency:'EUR' }}</td>
+        <td>
+          <!-- Badge de couleur pour le statut actuel -->
+          <span class="badge" [ngClass]="'status-' + commande.statut">
+            {{ commande.statut.replace('_', ' ') }}
+          </span>
+        </td>
+        <td>
+          <!-- Liste déroulante pour l'action -->
+          <select (change)="onStatutChange($event, commande.id)">
+            <option *ngFor="let statut of statutsPossibles" 
+                    [value]="statut" 
+                    [selected]="statut === commande.statut">
+              {{ statut.replace('_', ' ') | titlecase }}
+            </option>
+          </select>
+        </td>
+      </tr>
+      <tr *ngIf="commandes.length === 0">
+        <td colspan="5" class="text-center">Aucune commande trouvée.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
